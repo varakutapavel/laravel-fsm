@@ -32,7 +32,7 @@ final class PayInvoiceTest extends TestCase
 
         self::assertDatabaseHas('invoices', [
             'id' => $invoice->id,
-            'status' => InvoiceStatesEnum::PAID,
+            'status' => InvoiceStatesEnum::PAID->value,
         ]);
     }
 }

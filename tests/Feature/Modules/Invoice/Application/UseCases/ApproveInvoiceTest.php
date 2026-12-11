@@ -7,8 +7,6 @@ use App\Enums\InvoiceStatesEnum;
 use App\Models\Invoice;
 use App\Models\User;
 use App\Modules\Invoice\Application\UseCases\ApproveInvoice;
-use App\Modules\Invoice\Application\UseCases\SubmitInvoiceForApproval;
-use Database\Factories\UserFactory;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -16,7 +14,7 @@ final class ApproveInvoiceTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_it_approves_penfing_invoice()
+    public function test_it_approves_pending_invoice()
     {
         $user = User::factory()->create();
 

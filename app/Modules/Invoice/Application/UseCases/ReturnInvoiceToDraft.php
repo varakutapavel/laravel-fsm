@@ -9,7 +9,7 @@ final class ReturnInvoiceToDraft
 {
     public function execute(Invoice $invoice): Invoice
     {
-        $invoice->takeState()->pending();
+        $invoice->takeState()->draft();
         return $invoice->refresh();
     }
 

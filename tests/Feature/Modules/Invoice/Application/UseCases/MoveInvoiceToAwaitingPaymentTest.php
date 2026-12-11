@@ -28,8 +28,8 @@ final class MoveInvoiceToAwaitingPaymentTest extends TestCase
         $result = $useCase->execute($invoice);
 
         self::assertSame(
-            $result->status,
-            InvoiceStatesEnum::AWAITING_PAIMENT
+            InvoiceStatesEnum::AWAITING_PAIMENT,
+            $result->status
         );
 
         self::assertDatabaseHas('invoices', [

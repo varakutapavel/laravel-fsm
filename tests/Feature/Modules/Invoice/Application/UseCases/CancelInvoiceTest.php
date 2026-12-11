@@ -29,7 +29,7 @@ final class CancelInvoiceTest extends TestCase
         self::assertSame(InvoiceStatesEnum::CANCELLED, $result->status);
         self::assertDatabaseHas('invoices', [
             'id' => $invoice->id,
-            'status' => InvoiceStatesEnum::CANCELLED,
+            'status' => InvoiceStatesEnum::CANCELLED->value,
         ]);
 
     }

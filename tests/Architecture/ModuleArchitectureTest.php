@@ -3,8 +3,8 @@
 namespace Tests\Architecture;
 
 use PHPat\Selector\Selector;
-use PHPat\Test\PHPat;
 use PHPat\Test\Builder\TargetExcludeOrTipOrBuildStep;
+use PHPat\Test\PHPat;
 
 
 final class ModuleArchitectureTest
@@ -71,6 +71,15 @@ final class ModuleArchitectureTest
             ->shouldNot()
             ->dependOn()
             ->classes(Selector::inNamespace('App\Modules\Invoice\Infrastructure'));
+    }
+
+    public function test_presentation_must_not_depend_on_invoice_state_machines(): TargetExcludeOrTipOrBuildStep
+    {
+        return PHPat::rule()
+            ->classes(Selector::inNamespace('App\Http'))
+            ->shouldNot()
+            ->dependOn()
+            ->classes(Selector::inNamespace('App\StateMachines\Invoice'));
     }
 
 }
